@@ -30,7 +30,9 @@ public class FeedbackService {
             throw new RuntimeException("Feedback comment is required");
         }
 
-        if (feedback.getRating() < 1 || feedback.getRating() > 5) {
+        if (feedback.getRating() == null ||
+                feedback.getRating() < 1 ||
+                feedback.getRating() > 5) {
             throw new RuntimeException("Rating must be between 1 and 5");
         }
 
@@ -39,22 +41,30 @@ public class FeedbackService {
         return feedbackRepository.save(feedback);
     }
 
-    // Get all feedback
+    // Get all feedback for admin
     public List<Feedback> getAllFeedback() {
         return feedbackRepository.findAll();
     }
 
+    // Get only approved feedback for public website
+    public List<Feedback> getApprovedFeedback() {
+        return feedbackRepository.findByIsApprovedTrue();
+    }
+
     // Approve feedback
     public Feedback approveFeedback(Long id) {
+
         Feedback feedback = feedbackRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Feedback not found"));
 
         feedback.setIsApproved(true);
+
         return feedbackRepository.save(feedback);
     }
 
     // Delete feedback
     public void deleteFeedback(Long id) {
+
         Feedback feedback = feedbackRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Feedback not found"));
 

@@ -54,9 +54,10 @@ public class SecurityConfig {
                 ).permitAll()
 
                 // Approved Feedback
+             // Approved Feedback - Public Access
                 .requestMatchers(
                     HttpMethod.GET,
-                    "/api/feedback/approved"
+                    "/api/admin/feedback/approved"
                 ).permitAll()
 
                 // Public Project Images

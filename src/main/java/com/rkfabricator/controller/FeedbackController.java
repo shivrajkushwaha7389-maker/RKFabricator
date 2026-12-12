@@ -10,10 +10,6 @@ import com.rkfabricator.service.FeedbackService;
 
 @RestController
 @RequestMapping("/api/admin/feedback")
-@CrossOrigin(origins = {
-    "http://localhost:5173",
-    "http://localhost:5174"
-})
 public class FeedbackController {
 
     private final FeedbackService feedbackService;
@@ -22,28 +18,33 @@ public class FeedbackController {
         this.feedbackService = feedbackService;
     }
 
-    // Submit new feedback
-    @PostMapping("/submit")
-    public Feedback submitFeedback(@RequestBody Feedback feedback) {
-        return feedbackService.submitFeedback(feedback);
-    }
-
-    // Get all feedback
+    // Admin: Get all feedback
     @GetMapping
     public List<Feedback> getAllFeedback() {
         return feedbackService.getAllFeedback();
     }
 
-    // Approve feedback
+    // Public: Submit feedback
+    @PostMapping("/submit")
+    public Feedback submitFeedback(@RequestBody Feedback feedback) {
+        return feedbackService.submitFeedback(feedback);
+    }
+
+    // Admin: Approve feedback
     @PutMapping("/approve/{id}")
     public Feedback approveFeedback(@PathVariable Long id) {
         return feedbackService.approveFeedback(id);
     }
 
-    // Delete feedback
+    // Admin: Delete feedback
     @DeleteMapping("/{id}")
-    public String deleteFeedback(@PathVariable Long id) {
+    public void deleteFeedback(@PathVariable Long id) {
         feedbackService.deleteFeedback(id);
-        return "Feedback deleted successfully";
+    }
+
+    // Public: Get approved feedback
+    @GetMapping("/approved")
+    public List<Feedback> getApprovedFeedback() {
+        return feedbackService.getApprovedFeedback();
     }
 }
