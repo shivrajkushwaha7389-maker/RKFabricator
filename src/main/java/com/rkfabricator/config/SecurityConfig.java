@@ -68,11 +68,10 @@ public class SecurityConfig {
                 .anyRequest().permitAll()
             )
 
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(
-                    SessionCreationPolicy.IF_REQUIRED
-                )
-            )
+            .securityContext(context -> context
+            	    .securityContextRepository(securityContextRepository())
+            	)
+            
 
             .formLogin(form -> form.disable())
             .httpBasic(basic -> basic.disable());

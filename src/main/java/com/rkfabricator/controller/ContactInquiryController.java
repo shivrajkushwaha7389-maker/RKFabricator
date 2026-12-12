@@ -12,7 +12,10 @@ import com.rkfabricator.service.ContactInquiryService;
 import java.util.List;
 @RestController
 @RequestMapping("/api/inquiries")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+	    "http://localhost:5173",
+	    "https://rk-admin-frontend-production.up.railway.app"
+	})
 public class ContactInquiryController {
 
     private final ContactInquiryService service;
