@@ -25,6 +25,7 @@ public class SecurityConfig {
 
         http
             .cors(Customizer.withDefaults())
+
             .csrf(csrf -> csrf.disable())
 
             .authorizeHttpRequests(auth -> auth
@@ -46,11 +47,13 @@ public class SecurityConfig {
                     "/api/projects/**"
                 ).permitAll()
 
+                // Public Feedback Submission
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/admin/feedback/submit"
                 ).permitAll()
 
+                // Approved Feedback
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/feedback/approved"
@@ -77,6 +80,7 @@ public class SecurityConfig {
         return http.build();
     }
 
+    // CORS Configuration
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -84,7 +88,9 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
             "http://localhost:5173",
-            "http://localhost:5174"
+            "http://localhost:5174",
+            "https://rk-user-frontend-production.up.railway.app",
+            "https://rk-admin-frontend-production.up.railway.app"
         ));
 
         config.setAllowedMethods(List.of(
@@ -96,19 +102,22 @@ public class SecurityConfig {
         ));
 
         config.setAllowedHeaders(List.of("*"));
+
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+            new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
 
         return source;
     }
 
+    // Session Security Context Repository
     @Bean
     public SecurityContextRepository securityContextRepository() {
 
         return new HttpSessionSecurityContextRepository();
     }
 }
+
